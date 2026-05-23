@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vura Market — Shop with $VT · The Web3 Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT
+═══════════════════════════════════════ */
+:root{
+  --gold:#f5c842;--gold-light:#ffe180;--gold-dark:#b8860b;
+  --green:#4ade80;--green-mid:#22c55e;--green-dark:#166534;--green-deep:#052e16;--green-light:#86efac;
+  --purple:#a855f7;--blue:#60a5fa;--red:#f87171;--orange:#fb923c;
+  --bg:#020702;--bg2:#040e04;--bg3:#071007;
+  --surface:rgba(74,222,128,0.03);--surface2:rgba(74,222,128,0.07);
+  --border:rgba(74,222,128,0.12);--border2:rgba(74,222,128,0.22);
+  --text:#dcfce7;--text2:#86efac;--muted:#4a6b55;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;}
+
+/* BG */
+.site-bg{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,222,128,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,0.025) 1px,transparent 1px);background-size:55px 55px;}
+.bg-g1{position:absolute;top:-10%;left:-5%;width:50%;height:55%;background:radial-gradient(circle,rgba(245,200,66,0.05),transparent 65%);}
+.bg-g2{position:absolute;bottom:-10%;right:-5%;width:45%;height:50%;background:radial-gradient(circle,rgba(74,222,128,0.05),transparent 65%);}
+.bg-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.015) 3px,rgba(0,0,0,0.015) 4px);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* SHARED */
+.max-w{max-width:1200px;margin:0 auto;padding:0 28px;}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px;}
+.section-tag::before{content:'//';color:var(--muted);}
+h2.section-title{font-family:'Orbitron',monospace;font-size:clamp(22px,3vw,38px);font-weight:900;line-height:1.1;margin-bottom:12px;background:linear-gradient(135deg,var(--text),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{font-size:15px;color:var(--text2);line-height:1.75;max-width:560px;}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.5px;}
+.pill.green{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:var(--green);}
+.pill.gold{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);color:var(--gold);}
+.pill.red{background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.25);color:var(--red);}
+.pill.orange{background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:var(--orange);}
+.pill.blue{background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.25);color:var(--blue);}
+.pill.purple{background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);color:var(--purple);}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+
+/* BUTTONS */
+.btn-gold{padding:12px 26px;border-radius:50px;background:linear-gradient(135deg,#8b6914,#d4a017,#f5c842,#ffe180);color:#1a0a00;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(245,200,66,0.3);transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-gold:hover{box-shadow:0 6px 28px rgba(245,200,66,0.5);transform:translateY(-2px);}
+.btn-green{padding:12px 26px;border-radius:50px;background:linear-gradient(135deg,#052e16,#14532d,#166534,#22c55e);color:#f0fdf4;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(34,197,94,0.28);transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-green:hover{box-shadow:0 6px 28px rgba(34,197,94,0.45);transform:translateY(-2px);}
+.btn-outline{padding:12px 26px;border-radius:50px;background:transparent;border:1px solid rgba(74,222,128,0.35);color:var(--green);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{background:rgba(74,222,128,0.08);border-color:var(--green);transform:translateY(-2px);}
+.btn-sm-green{padding:7px 16px;border-radius:8px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:var(--green);font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.btn-sm-green:hover{background:rgba(74,222,128,0.2);}
+.btn-sm-red{padding:7px 16px;border-radius:8px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.25);color:var(--red);font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.btn-sm-gold{padding:7px 16px;border-radius:8px;background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.3);color:var(--gold);font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.btn-danger{padding:12px 26px;border-radius:12px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:var(--red);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.2s;width:100%;}
+
+/* TOAST */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(2,7,2,0.97);border:1px solid var(--green);border-radius:30px;padding:10px 24px;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;color:var(--green);opacity:0;transition:all 0.3s;pointer-events:none;z-index:9999;white-space:nowrap;box-shadow:0 0 22px rgba(74,222,128,0.25);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.gold{border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px rgba(245,200,66,0.3);}
+.toast.red{border-color:var(--red);color:var(--red);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.28s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{width:100%;max-width:520px;background:#071007;border:1px solid var(--border2);border-radius:20px;overflow:hidden;transform:scale(0.95);transition:transform 0.28s;max-height:90vh;overflow-y:auto;}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.overlay.open .modal{transform:scale(1);}
+.modal-hdr{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--green);}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:all 0.2s;}
+.modal-close:hover{border-color:var(--green);color:var(--green);}
+.modal-body{padding:22px 24px 28px;}
+/* form fields */
+.mfield{margin-bottom:15px;}
+.mfield label{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.mfield input,.mfield select,.mfield textarea{width:100%;background:rgba(74,222,128,0.04);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Syne',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.mfield input:focus,.mfield select:focus,.mfield textarea:focus{border-color:var(--green);}
+.mfield input::placeholder,.mfield textarea::placeholder{color:var(--muted);}
+.mfield select option{background:#071007;}
+.mfield textarea{resize:none;min-height:90px;}
+.mbtn{width:100%;padding:14px;border:none;border-radius:12px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all 0.2s;margin-top:6px;}
+.mbtn-gold{background:linear-gradient(135deg,#8b6914,#d4a017,#f5c842);color:#1a0a00;box-shadow:0 4px 16px rgba(245,200,66,0.3);}
+.mbtn-gold:hover{box-shadow:0 6px 24px rgba(245,200,66,0.5);transform:translateY(-1px);}
+.mbtn-green{background:linear-gradient(135deg,#052e16,#14532d,#22c55e);color:#f0fdf4;box-shadow:0 4px 16px rgba(74,222,128,0.25);}
+.mbtn-green:hover{box-shadow:0 6px 24px rgba(74,222,128,0.4);transform:translateY(-1px);}
+.mbtn-outline{background:transparent;border:1px solid var(--border2);color:var(--green);}
+.mfee-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;}
+.mfee-row:last-child{border-bottom:none;padding-top:10px;}
+.mfee-label{color:var(--muted);}
+.mfee-val{font-family:'Orbitron',monospace;font-weight:700;color:var(--gold);}
+
+/* ═══ TICKER BAR ═══ */
+.ticker-wrap{background:rgba(5,46,22,0.35);border-bottom:1px solid rgba(74,222,128,0.1);padding:9px 0;overflow:hidden;position:relative;z-index:1;}
+.ticker-track{display:flex;gap:55px;white-space:nowrap;animation:ticker-scroll 30s linear infinite;}
+.ti{display:flex;align-items:center;gap:8px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:11px;}
+.ti-name{color:var(--muted);}
+.ti-val{color:var(--text);}
+.ti-up{color:var(--green);}
+.ti-dn{color:var(--red);}
+@keyframes ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ═══ NAVBAR ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;background:rgba(2,7,2,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:24px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:8px;}
+.nav-coin{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbe0 0%,#f5c842 12%,#d4a017 28%,#8b6310 50%,#5c3f08 70%,#8b6310 85%,#f5c842 100%);box-shadow:0 0 0 1.5px #5c3f08,0 0 0 3px #f5c842,0 0 0 4.5px #8b6310,0 0 12px rgba(245,200,66,0.35);padding:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-coin-inner{width:100%;height:100%;border-radius:50%;background:#0a150a;overflow:hidden;}
+.nav-coin-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.nav-logo-text{font-family:'Orbitron',monospace;font-size:16px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1;}
+.nav-link{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.nav-link:hover,.nav-link.active{color:var(--green);background:rgba(74,222,128,0.07);}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.nav-vt-bal{display:flex;align-items:center;gap:6px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.3);border-radius:20px;padding:6px 14px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--gold);}
+.nvb-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 1.8s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.nav-cart-btn{position:relative;width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all 0.2s;}
+.nav-cart-btn:hover{border-color:var(--green);}
+.cart-count{position:absolute;top:-3px;right:-3px;background:var(--red);border-radius:10px;padding:1px 5px;font-size:8px;font-weight:700;color:white;min-width:14px;text-align:center;display:none;}
+.nav-admin-btn{padding:8px 16px;border-radius:8px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);color:var(--purple);font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+.nav-admin-btn:hover{background:rgba(168,85,247,0.2);}
+
+/* ═══════════════════════════════════
+   PAGES — shown/hidden via JS
+═══════════════════════════════════ */
+.page{display:none;}
+.page{display:none !important;}
+.page.active{display:block !important;}
+
+/* ══════════════════
+   PAGE: HOME
+══════════════════ */
+
+/* Hero */
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:100px 28px 60px;overflow:hidden;}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);border-radius:30px;padding:6px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s ease-in-out infinite;}
+.hero-h1{font-family:'Orbitron',monospace;font-size:clamp(28px,4vw,54px);font-weight:900;line-height:1.05;letter-spacing:-1px;margin-bottom:10px;}
+.hero-h1 .g{background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero-h1 .gr{background:linear-gradient(135deg,var(--green-light),var(--green),var(--green-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.75;margin:16px 0 28px;max-width:500px;}
+.hero-sub strong{color:var(--green);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.hs-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px 12px;text-align:center;}
+.hs-val{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:var(--green);display:block;margin-bottom:4px;}
+.hs-lbl{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+/* Hero right — shop showcase */
+.hero-right{position:relative;}
+.hero-shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.hero-shop-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);cursor:pointer;transition:all 0.3s;}
+.hero-shop-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.hsc-banner{height:80px;position:relative;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;overflow:hidden;}
+.hsc-emoji{font-size:36px;opacity:0.25;position:relative;z-index:1;}
+.hsc-icon{position:absolute;bottom:-14px;left:14px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid var(--bg2);z-index:2;}
+.hsc-body{padding:20px 14px 14px;}
+.hsc-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);margin-bottom:3px;letter-spacing:0.5px;}
+.hsc-meta{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);}
+
+/* Stats band */
+.stats-band{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--border);background:rgba(255,255,255,0.02);}
+.sb-item{padding:22px 16px;text-align:center;border-right:1px solid var(--border);}
+.sb-item:last-child{border-right:none;}
+.sb-val{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--green);display:block;margin-bottom:4px;}
+.sb-lbl{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+/* VT/USDT live converter widget */
+.converter-section{position:relative;z-index:1;background:linear-gradient(135deg,rgba(245,200,66,0.07),rgba(5,46,22,0.4));border-top:1px solid rgba(245,200,66,0.15);border-bottom:1px solid rgba(245,200,66,0.15);padding:18px 28px;}
+.converter-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.conv-left{}
+.conv-title{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:4px;}
+.conv-rate{font-size:28px;font-weight:800;color:var(--text);font-family:'Orbitron',monospace;}
+.conv-rate span{color:var(--gold);}
+.conv-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.conv-sub .up{color:var(--green);}
+.conv-right{display:flex;align-items:center;gap:16px;}
+.conv-input-group{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:12px;padding:10px 16px;}
+.conv-input{background:transparent;border:none;outline:none;font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--text);width:120px;}
+.conv-unit{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);font-weight:600;}
+.conv-arrow{font-size:20px;color:var(--muted);}
+.conv-result{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--green);}
+.conv-result-unit{font-size:12px;color:var(--green);font-family:'JetBrains Mono',monospace;}
+.conv-live-badge{display:flex;align-items:center;gap:6px;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:20px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);}
+.clb-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s ease-in-out infinite;}
+
+/* ══════════════════
+   SHOPS SECTION
+══════════════════ */
+#shops-section{padding:80px 0;position:relative;z-index:1;}
+/* Category filter */
+.cat-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.cf-btn{padding:8px 18px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all 0.2s;}
+.cf-btn:hover,.cf-btn.active{background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.35);color:var(--green);}
+/* Shop grid */
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+/* Shop card */
+.shop-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:all 0.3s;}
+.shop-card:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 20px 45px rgba(0,0,0,0.35);}
+.sc-banner{height:110px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;}
+.sc-bg{position:absolute;inset:0;}
+.sc-emoji{font-size:55px;opacity:0.18;position:relative;z-index:1;}
+.sc-avatar-wrap{position:absolute;bottom:-18px;left:18px;z-index:3;}
+.sc-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:3px solid var(--bg2);}
+.sc-verify{position:absolute;bottom:0;right:-4px;width:20px;height:20px;border-radius:50%;background:var(--green-mid);border:2px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:9px;}
+.sc-body{padding:26px 18px 18px;}
+.sc-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;letter-spacing:0.5px;}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px;}
+.sc-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.sc-rating{font-size:11px;color:var(--gold);}
+.sc-stats{font-size:10px;color:var(--muted);}
+/* Product mini grid in shop card */
+.sc-products{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 18px 18px;margin-top:2px;}
+.scp-thumb{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--bg3);}
+.scp-art{height:60px;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.scp-price{padding:4px 7px;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;color:var(--gold);}
+
+/* Search bar */
+.search-section{padding:20px 0 0;margin-bottom:28px;}
+.search-bar-wrap{display:flex;align-items:center;gap:12px;}
+.search-input{flex:1;display:flex;align-items:center;gap:10px;background:rgba(74,222,128,0.04);border:1px solid var(--border2);border-radius:12px;padding:12px 18px;}
+.search-input input{flex:1;background:transparent;border:none;outline:none;font-family:'Syne',sans-serif;font-size:14px;color:var(--text);}
+.search-input input::placeholder{color:var(--muted);}
+.sort-select{padding:11px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);font-family:'Syne',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer;}
+.sort-select option{background:var(--bg3);}
+
+/* ══════════════════
+   SHOP DETAIL PAGE
+══════════════════ */
+#shop-detail-page{padding-top:68px;position:relative;z-index:1;}
+.sdp-banner{height:200px;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+.sdp-banner-bg{position:absolute;inset:0;}
+.sdp-banner-emoji{position:absolute;right:60px;top:50%;transform:translateY(-50%);font-size:100px;opacity:0.12;}
+.sdp-banner-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,7,1) 0%,transparent 60%);}
+.sdp-header{position:relative;z-index:2;padding:0 28px 20px;display:flex;align-items:flex-end;gap:20px;}
+.sdp-avatar{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;border:4px solid var(--bg3);flex-shrink:0;margin-bottom:-10px;}
+.sdp-info{}
+.sdp-name{font-family:'Orbitron',monospace;font-size:24px;font-weight:900;color:var(--text);margin-bottom:5px;}
+.sdp-desc{font-size:13px;color:var(--muted);margin-bottom:8px;}
+.sdp-stats{display:flex;gap:20px;}
+.sdps-item{text-align:center;}
+.sdps-val{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--green);display:block;}
+.sdps-lbl{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+.sdp-actions{margin-left:auto;display:flex;gap:10px;align-items:flex-end;padding-bottom:10px;}
+.sdp-follow-btn{padding:10px 22px;border-radius:20px;background:linear-gradient(135deg,#052e16,#22c55e);border:none;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#f0fdf4;cursor:pointer;transition:all 0.2s;}
+.sdp-follow-btn.following{background:var(--surface2);color:var(--green);border:1px solid rgba(74,222,128,0.3);}
+
+/* Product grid */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 28px 40px;}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.25s;}
+.product-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 14px 35px rgba(0,0,0,0.4);}
+.pc-thumb{height:160px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.pc-bg{position:absolute;inset:0;}
+.pc-emoji{font-size:56px;position:relative;z-index:1;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.5));}
+.pc-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,7,0.85) 0%,transparent 55%);}
+.pc-add{position:absolute;bottom:10px;right:10px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#052e16,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:white;transition:all 0.2s;z-index:2;}
+.pc-add:hover{transform:scale(1.15);}
+.pc-info{padding:12px 14px 14px;}
+.pc-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.pc-price-vt{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--gold);}
+.pc-price-usdt{font-size:10px;color:var(--muted);}
+
+/* ══════════════════
+   CART SIDEBAR
+══════════════════ */
+.cart-sidebar{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#071007;border-left:1px solid var(--border2);z-index:600;transition:right 0.35s cubic-bezier(0.32,0.72,0,1);overflow-y:auto;display:flex;flex-direction:column;}
+.cart-sidebar::-webkit-scrollbar{width:4px;}
+.cart-sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+.cart-sidebar.open{right:0;}
+.cart-hdr{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.cart-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--green);}
+.cart-close{width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);}
+.cart-close:hover{border-color:var(--red);color:var(--red);}
+.cart-body{flex:1;overflow-y:auto;padding:16px 24px;}
+.cart-body::-webkit-scrollbar{width:4px;}
+.cart-body::-webkit-scrollbar-thumb{background:var(--border2);}
+.cart-empty-state{text-align:center;padding:40px 20px;}
+.ces-icon{font-size:48px;margin-bottom:12px;}
+.ces-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.ces-sub{font-size:12px;color:var(--muted);}
+/* Cart item */
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.ci-thumb{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:1px solid var(--border);}
+.ci-info{flex:1;}
+.ci-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.ci-shop{font-size:10px;color:var(--muted);margin-bottom:6px;}
+.ci-qty-row{display:flex;align-items:center;gap:8px;}
+.qty-btn{width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text);}
+.qty-val{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);}
+.ci-price{text-align:right;flex-shrink:0;}
+.ci-vt{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--gold);}
+.ci-usdt{font-size:10px;color:var(--muted);}
+.ci-remove{font-size:14px;cursor:pointer;color:var(--muted);display:block;margin-top:4px;text-align:right;}
+.ci-remove:hover{color:var(--red);}
+/* Cart footer */
+.cart-footer{padding:16px 24px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.cf-summary{margin-bottom:14px;}
+.cfs-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.cfs-label{color:var(--muted);}
+.cfs-val{font-family:'Orbitron',monospace;font-weight:700;color:var(--gold);}
+.cfs-row.total .cfs-label{color:var(--text);font-size:14px;font-weight:700;}
+.cfs-row.total .cfs-val{font-size:16px;}
+
+/* Cart overlay backdrop */
+.cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:599;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.cart-backdrop.open{opacity:1;pointer-events:all;}
+
+/* ══════════════════
+   ADMIN PANEL PAGE
+══════════════════ */
+#admin-page{padding-top:68px;position:relative;z-index:1;}
+.admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 68px);}
+.admin-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:24px 16px;}
+.asb-title{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--purple);text-transform:uppercase;margin-bottom:16px;padding:0 8px;}
+.asb-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;transition:all 0.2s;margin-bottom:4px;}
+.asb-link:hover,.asb-link.active{background:rgba(74,222,128,0.08);color:var(--green);}
+.asb-icon{font-size:16px;}
+.asb-badge{margin-left:auto;background:var(--red);border-radius:10px;padding:1px 6px;font-size:8px;font-weight:700;color:white;}
+.admin-main{padding:28px;overflow-y:auto;}
+.admin-page-section{display:none;}
+.admin-page-section.active{display:block;}
+/* Admin stat cards */
+.admin-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.asc{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;}
+.asc::before{content:'';position:absolute;top:-30%;right:-20%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,0.06),transparent);}
+.asc-icon{font-size:26px;margin-bottom:10px;display:block;}
+.asc-val{font-family:'Orbitron',monospace;font-size:24px;font-weight:900;color:var(--green);display:block;margin-bottom:4px;}
+.asc-lbl{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+/* Revenue chart */
+.rev-chart{display:flex;gap:6px;align-items:flex-end;height:80px;}
+.rc-bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(0deg,var(--green-deep),var(--green));min-height:6px;transition:height 0.6s ease;cursor:pointer;position:relative;}
+.rc-bar:hover{background:linear-gradient(0deg,var(--green-dark),var(--green-light));}
+.rc-bar-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);border-radius:6px;padding:4px 8px;font-family:'Orbitron',monospace;font-size:9px;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none;}
+.rc-bar:hover .rc-bar-tooltip{opacity:1;}
+.rc-labels{display:flex;gap:6px;margin-top:6px;}
+.rc-label{flex:1;text-align:center;font-size:9px;color:var(--muted);}
+/* Pending shop card */
+.pending-shop-card{background:var(--surface);border:1px solid rgba(251,146,60,0.25);border-radius:16px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.psc-strip{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent);}
+.psc-top{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.psc-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid var(--border);flex-shrink:0;}
+.psc-info{flex:1;}
+.psc-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.psc-owner{font-size:11px;color:var(--muted);}
+.psc-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+.psc-tags{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
+.psc-tag{font-size:10px;color:var(--muted);background:var(--surface2);padding:3px 10px;border-radius:6px;}
+.psc-actions{display:flex;gap:8px;}
+/* Approved shops table */
+.shops-table{width:100%;border-collapse:collapse;}
+.shops-table th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.shops-table tbody tr{cursor:pointer;transition:background 0.2s;}
+.shops-table tbody tr:hover td{background:rgba(74,222,128,0.02);}
+.shops-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--text2);}
+.st-shop-cell{display:flex;align-items:center;gap:10px;}
+.st-shop-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--border);flex-shrink:0;}
+.st-shop-name{font-weight:600;color:var(--text);}
+.st-shop-cat{font-size:10px;color:var(--muted);}
+.st-revenue{font-family:'Orbitron',monospace;font-weight:700;color:var(--gold);}
+/* Orders table */
+.orders-table-wrap{overflow-x:auto;}
+.orders-table{width:100%;border-collapse:collapse;min-width:700px;}
+.orders-table th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.orders-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:12px;color:var(--text2);}
+
+/* ══════════════════
+   CREATE SHOP PAGE
+══════════════════ */
+#create-shop-page{padding-top:68px;position:relative;z-index:1;}
+.cs-layout{max-width:900px;margin:0 auto;padding:40px 28px;}
+.cs-status-card{padding:16px 20px;border-radius:16px;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.csc-pending{background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.25);}
+.csc-approved{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.25);}
+.csc-rejected{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);}
+.csc-none{background:var(--surface);border:1px solid var(--border);}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.cs-section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.cs-section-title{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--green);margin-bottom:16px;}
+/* Icon picker */
+.icon-picker-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.ip-item{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:2px solid var(--border);transition:all 0.2s;}
+.ip-item:hover,.ip-item.selected{border-color:var(--gold);background:rgba(245,200,66,0.08);}
+/* Color picker */
+.color-dots{display:flex;gap:8px;margin-bottom:16px;}
+.cd-item{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.2s;}
+.cd-item.selected{border-color:white;transform:scale(1.2);}
+
+/* ══════════════════
+   ORDERS PAGE
+══════════════════ */
+#orders-page{padding-top:68px;position:relative;z-index:1;}
+.orders-layout{max-width:900px;margin:0 auto;padding:40px 28px;}
+.order-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;cursor:pointer;transition:all 0.25s;}
+.order-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.oc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.oc-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+.oc-items{display:flex;gap:8px;margin-bottom:12px;}
+.oc-thumb{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--border);}
+.oc-summary{display:flex;justify-content:space-between;align-items:center;}
+.oc-total{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--gold);}
+.oc-date{font-size:11px;color:var(--muted);}
+/* Tracker */
+.order-tracker{display:flex;align-items:center;margin:12px 0 8px;}
+.ot-step{display:flex;flex-direction:column;align-items:center;flex:1;}
+.ot-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--bg2);z-index:1;}
+.ot-dot.done{background:var(--green);border-color:var(--green);box-shadow:0 0 8px rgba(74,222,128,0.4);}
+.ot-dot.active{background:var(--gold);border-color:var(--gold);animation:blink 1.5s ease-in-out infinite;}
+.ot-line{flex:1;height:2px;background:var(--border);}
+.ot-line.done{background:var(--green);}
+.ot-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px;}
+.ot-labels span.done{color:var(--green);}
+
+/* ══════════════════
+   FOOTER
+══════════════════ */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);background:var(--bg);}
+.footer-inner{max-width:1200px;margin:0 auto;padding:50px 28px 28px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;}
+.footer-brand{}
+.fb-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.fb-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbe0 0%,#f5c842 12%,#d4a017 28%,#8b6310 50%,#5c3f08 70%,#8b6310 85%,#f5c842 100%);box-shadow:0 0 0 1.5px #5c3f08,0 0 0 3px #f5c842,0 0 0 4.5px #8b6310;padding:2.5px;display:flex;align-items:center;justify-content:center;}
+.fb-ci{width:100%;height:100%;border-radius:50%;background:#0a150a;overflow:hidden;}
+.fb-ci img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.fb-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-tagline{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.footer-social{display:flex;gap:8px;}
+.fs-btn{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.fs-btn:hover{border-color:var(--green);}
+.footer-col h5{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col ul li a{font-size:13px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--green);}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:16px 28px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:11px;color:var(--muted);}
+.footer-copy strong{color:var(--green);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.shop-grid{grid-template-columns:repeat(2,1fr);}.product-grid{grid-template-columns:repeat(3,1fr);}.admin-stats-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;}.hero-right{display:none;}.stats-band{grid-template-columns:repeat(3,1fr);}.shop-grid{grid-template-columns:1fr;}.product-grid{grid-template-columns:repeat(2,1fr);}.cs-grid{grid-template-columns:1fr;}.admin-layout{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
+</style>
+</head>
+<body>
+<div class="site-bg"><div class="bg-grid"></div><div class="bg-g1"></div><div class="bg-g2"></div><div class="bg-scan"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- CART BACKDROP -->
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-hdr">
+    <div class="cart-title">🛒 MY CART</div>
+    <div class="cart-close" onclick="closeCart()">✕</div>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-footer" id="cart-footer"></div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="overlay" id="overlay-product">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-title" id="pm-title">PRODUCT</span><div class="modal-close" onclick="closeOverlay('overlay-product')">✕</div></div>
+    <div class="modal-body">
+      <div style="height:180px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:16px;border:1px solid var(--border);position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;" id="pm-art-bg"></div>
+        <span id="pm-emoji" style="position:relative;z-index:1;">📦</span>
+      </div>
+      <div style="font-size:20px;font-weight:700;color:var(--text);margin-bottom:5px;" id="pm-name">Product</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;" id="pm-desc">Description</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
+        <div style="font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:var(--gold);" id="pm-vt">0 VT</div>
+        <div style="font-size:14px;color:var(--muted);" id="pm-usdt">≈ $0.00</div>
+      </div>
+      <div id="pm-tags" style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+      <div style="background:rgba(74,222,128,0.04);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--muted);">
+        Sold by: <strong style="color:var(--green);" id="pm-shop">Shop</strong> · In stock · Ships in <strong id="pm-delivery" style="color:var(--text);">3-5 days</strong>
+      </div>
+      <button class="mbtn mbtn-gold" onclick="addFromModal()">🛒 ADD TO CART</button>
+      <button class="mbtn mbtn-outline" style="margin-top:8px;" onclick="closeOverlay('overlay-product')">BACK</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="overlay" id="overlay-checkout">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-title">✅ CHECKOUT</span><div class="modal-close" onclick="closeOverlay('overlay-checkout')">✕</div></div>
+    <div class="modal-body">
+      <div class="mfield"><label>Delivery Address</label><input type="text" id="co-addr" placeholder="Street, City, Country"></div>
+      <div class="mfield"><label>Phone Number</label><input type="tel" placeholder="+1 234 567 8900"></div>
+      <div class="mfield"><label>Payment Method</label>
+        <select><option>💰 Vura Token ($VT) — Recommended</option><option>💵 USDT (BEP-20)</option><option>🔶 BNB</option></select>
+      </div>
+      <div class="divider"></div>
+      <div class="mfee-row"><span class="mfee-label">Subtotal</span><span class="mfee-val" id="co-sub">0 VT</span></div>
+      <div class="mfee-row"><span class="mfee-label">Platform Fee (2%)</span><span class="mfee-val" id="co-fee">0 VT</span></div>
+      <div class="mfee-row"><span class="mfee-label">USDT Value</span><span class="mfee-val" style="color:var(--green);" id="co-usdt">≈ $0.00</span></div>
+      <div class="mfee-row" style="border-bottom:none;"><span style="font-size:15px;font-weight:700;color:var(--text);">Total</span><span style="font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:var(--gold);" id="co-total">0 VT</span></div>
+      <button class="mbtn mbtn-gold" style="margin-top:16px;" onclick="placeOrder()">🚀 PLACE ORDER</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="overlay" id="overlay-success">
+  <div class="modal">
+    <div class="modal-body" style="text-align:center;padding:36px 24px 40px;">
+      <div style="font-size:64px;margin-bottom:14px;">🎉</div>
+      <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--green);margin-bottom:8px;">ORDER PLACED!</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:4px;" id="suc-id">Order #VMP-0001</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:24px;">$VT deducted from your balance. Track your order in Orders.</div>
+      <button class="mbtn mbtn-green" onclick="closeOverlay('overlay-success');showPage('orders')">📦 TRACK ORDER</button>
+      <button class="mbtn mbtn-outline" style="margin-top:10px;" onclick="closeOverlay('overlay-success');showPage('home')">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP REVIEW MODAL (ADMIN) -->
+<div class="overlay" id="overlay-review">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-hdr"><span class="modal-title">👁 SHOP REVIEW</span><div class="modal-close" onclick="closeOverlay('overlay-review')">✕</div></div>
+    <div class="modal-body" id="review-body"></div>
+  </div>
+</div>
+
+<!-- SHOP SUBMIT SUCCESS -->
+<div class="overlay" id="overlay-shop-success">
+  <div class="modal">
+    <div class="modal-body" style="text-align:center;padding:36px 24px 40px;">
+      <div style="font-size:64px;margin-bottom:14px;">🏪</div>
+      <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--gold);margin-bottom:8px;">SHOP SUBMITTED!</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;">Your application is under admin review. You'll be notified within 24 hours. Once approved, your shop goes live!</div>
+      <button class="mbtn mbtn-green" onclick="closeOverlay('overlay-shop-success');showPage('create-shop')">VIEW STATUS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <div class="nav-coin"><div class="nav-coin-inner"><img src="/mnt/user-data/uploads/Vura_Stream_Transparent__bAckground_1.png" alt="VM"></div></div>
+    <span class="nav-logo-text">VURA MARKET</span>
+  </a>
+  <div class="nav-links">
+    <span class="nav-link active" onclick="showPage('home')">🏪 Marketplace</span>
+    <span class="nav-link" onclick="showPage('create-shop')">🏬 My Shop</span>
+    <span class="nav-link" onclick="showPage('orders')">📦 Orders</span>
+    <span class="nav-link" onclick="showPage('admin')">⚙️ Admin</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-vt-bal"><span class="nvb-dot"></span><span id="nav-bal">842.50 VT</span></div>
+    <div class="nav-cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cart-count">0</span></div>
+    <div class="nav-admin-btn" onclick="showPage('admin')">⚙️ ADMIN</div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:68px;position:relative;z-index:1;">
+  <div class="ticker-track">
+    <div class="ti"><span class="ti-name">$VT</span><span class="ti-val" id="ticker-price">$0.0100</span><span class="ti-up" id="ticker-chg">▲ +4.38%</span></div>
+    <div class="ti"><span class="ti-name">24H VOLUME</span><span class="ti-val">48,240 VT</span><span class="ti-up">↑</span></div>
+    <div class="ti"><span class="ti-name">SHOPS</span><span class="ti-val">24 Active</span><span class="ti-up">● LIVE</span></div>
+    <div class="ti"><span class="ti-name">PRODUCTS</span><span class="ti-val">1,840</span></div>
+    <div class="ti"><span class="ti-name">ORDERS TODAY</span><span class="ti-val">284</span><span class="ti-up">▲</span></div>
+    <div class="ti"><span class="ti-name">PLATFORM FEE</span><span class="ti-val">2% per sale</span></div>
+    <div class="ti"><span class="ti-name">NETWORK</span><span class="ti-val">BNB Chain</span></div>
+    <div class="ti"><span class="ti-name">$VT</span><span class="ti-val" id="ticker-price2">$0.0100</span><span class="ti-up" id="ticker-chg2">▲ +4.38%</span></div>
+    <div class="ti"><span class="ti-name">24H VOLUME</span><span class="ti-val">48,240 VT</span><span class="ti-up">↑</span></div>
+    <div class="ti"><span class="ti-name">SHOPS</span><span class="ti-val">24 Active</span><span class="ti-up">● LIVE</span></div>
+    <div class="ti"><span class="ti-name">PRODUCTS</span><span class="ti-val">1,840</span></div>
+    <div class="ti"><span class="ti-name">ORDERS TODAY</span><span class="ti-val">284</span><span class="ti-up">▲</span></div>
+    <div class="ti"><span class="ti-name">PLATFORM FEE</span><span class="ti-val">2% per sale</span></div>
+    <div class="ti"><span class="ti-name">NETWORK</span><span class="ti-val">BNB Chain</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Powered by $VT · BNB Chain</div>
+        <h1 class="hero-h1">
+          <span class="g">Shop Smart.</span>
+          <span class="gr">Pay with VT.</span>
+        </h1>
+        <p class="hero-sub">The first <strong>Web3 marketplace</strong> where every purchase is powered by $VT. Real sellers, real products, real crypto payments. 2% of every sale burns $VT forever.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="document.getElementById('shops-section').scrollIntoView({behavior:'smooth'})">🏪 EXPLORE SHOPS</button>
+          <button class="btn-green" onclick="showPage('create-shop')">🏬 OPEN YOUR SHOP</button>
+          <button class="btn-outline" onclick="showPage('admin')">⚙️ Admin Panel</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hs-card"><span class="hs-val">24</span><span class="hs-lbl">Shops</span></div>
+          <div class="hs-card"><span class="hs-val">1,840</span><span class="hs-lbl">Products</span></div>
+          <div class="hs-card"><span class="hs-val">12.4K</span><span class="hs-lbl">Orders</span></div>
+          <div class="hs-card"><span class="hs-val">$0.01</span><span class="hs-lbl">VT Price</span></div>
+        </div>
+      </div>
+      <div class="hero-right reveal-right" id="hero-shop-grid"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band reveal">
+    <div class="sb-item"><span class="sb-val">24</span><span class="sb-lbl">Active Shops</span></div>
+    <div class="sb-item"><span class="sb-val">1,840</span><span class="sb-lbl">Products</span></div>
+    <div class="sb-item"><span class="sb-val">48.2K VT</span><span class="sb-lbl">24H Volume</span></div>
+    <div class="sb-item"><span class="sb-val">12.4K</span><span class="sb-lbl">Total Orders</span></div>
+    <div class="sb-item"><span class="sb-val">2%</span><span class="sb-lbl">Platform Fee</span></div>
+  </div>
+
+  <!-- VT/USDT CONVERTER -->
+  <div class="converter-section">
+    <div class="converter-inner">
+      <div class="conv-left">
+        <div class="conv-title">// LIVE VT/USDT CONVERTER</div>
+        <div class="conv-rate">1 VT = <span id="conv-rate">$0.0100</span> USDT</div>
+        <div class="conv-sub"><span class="up" id="conv-chg">▲ +4.38% today</span> · Updates every 4s</div>
+      </div>
+      <div class="conv-right">
+        <div class="conv-input-group">
+          <input class="conv-input" type="number" id="conv-vt" value="100" oninput="calcConv('vt')">
+          <span class="conv-unit">VT</span>
+        </div>
+        <div class="conv-arrow">⇄</div>
+        <div class="conv-input-group">
+          <input class="conv-input" type="number" id="conv-usdt" value="1.00" oninput="calcConv('usdt')">
+          <span class="conv-unit">USDT</span>
+        </div>
+        <div class="conv-live-badge"><span class="clb-dot"></span> LIVE RATE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPS SECTION -->
+  <section id="shops-section">
+    <div class="max-w">
+      <div class="reveal">
+        <div class="section-tag">Marketplace</div>
+        <h2 class="section-title">Explore Shops</h2>
+        <p class="section-sub">Browse verified sellers accepting $VT. Every transaction is on-chain and transparent.</p>
+      </div>
+
+      <div class="search-section reveal">
+        <div class="search-bar-wrap">
+          <div class="search-input">
+            <span style="font-size:18px;color:var(--muted);">🔍</span>
+            <input type="text" placeholder="Search shops, products, categories..." oninput="searchShops(this.value)" id="main-search">
+          </div>
+          <select class="sort-select" onchange="sortShops(this.value)">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="sales">Most Sales</option>
+            <option value="new">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cat-filter reveal">
+        <button class="cf-btn active" onclick="filterCat(this,'all')">🏪 All Shops</button>
+        <button class="cf-btn" onclick="filterCat(this,'tech')">💻 Tech</button>
+        <button class="cf-btn" onclick="filterCat(this,'fashion')">👗 Fashion</button>
+        <button class="cf-btn" onclick="filterCat(this,'food')">🍔 Food</button>
+        <button class="cf-btn" onclick="filterCat(this,'art')">🎨 Art</button>
+        <button class="cf-btn" onclick="filterCat(this,'health')">💊 Health</button>
+        <button class="cf-btn" onclick="filterCat(this,'crypto')">₿ Crypto</button>
+        <button class="cf-btn" onclick="filterCat(this,'games')">🎮 Games</button>
+      </div>
+
+      <div class="shop-grid" id="shop-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="fb-logo"><div class="fb-coin"><div class="fb-ci"><img src="/mnt/user-data/uploads/Vura_Stream_Transparent__bAckground_1.png" alt="VM"></div></div><span class="fb-name">VURA MARKET</span></div>
+        <p class="footer-tagline">The first Web3 marketplace powered by $VT. Every purchase burns $VT, supporting the entire Vura ecosystem.</p>
+        <div class="footer-social">
+          <div class="fs-btn" onclick="showToast('✈️ Telegram','')">✈️</div>
+          <div class="fs-btn" onclick="showToast('𝕏 Twitter','')">𝕏</div>
+          <div class="fs-btn" onclick="showToast('💬 Discord','')">💬</div>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Marketplace</h5><ul>
+        <li><a onclick="document.getElementById('shops-section').scrollIntoView({behavior:'smooth'})">Browse Shops</a></li>
+        <li><a onclick="showPage('create-shop')">Open a Shop</a></li>
+        <li><a onclick="showPage('orders')">My Orders</a></li>
+        <li><a onclick="openCart()">My Cart</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Ecosystem</h5><ul>
+        <li><a>Vura Mining App</a></li>
+        <li><a>Vura Wallet</a></li>
+        <li><a>Vura Stream</a></li>
+        <li><a>Vura NFT</a></li>
+        <li><a>Vura Token</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Support</h5><ul>
+        <li><a>Seller Guide</a></li>
+        <li><a>Buyer Protection</a></li>
+        <li><a>Contact Support</a></li>
+        <li><a>Smart Contract</a></li>
+        <li><a href="https://t.me/VuraOfficial">Telegram</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025–2027 <strong>Vura Market</strong>. Powered by <strong>$VT</strong> on BNB Chain. All rights reserved.</div>
+      <div style="display:flex;gap:16px;"><a style="font-size:11px;color:var(--muted);text-decoration:none;">Privacy Policy</a><a style="font-size:11px;color:var(--muted);text-decoration:none;">Terms of Service</a><a style="font-size:11px;color:var(--muted);text-decoration:none;">Seller Agreement</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══ SHOP DETAIL PAGE ══ -->
+<div id="shop-detail-page" class="page">
+  <div class="sdp-banner" id="sdp-banner">
+    <div class="sdp-banner-bg" id="sdp-bg"></div>
+    <div class="sdp-banner-emoji" id="sdp-emoji">🏪</div>
+    <div class="sdp-banner-overlay"></div>
+    <div class="sdp-header">
+      <div class="sdp-avatar" id="sdp-avatar">🏪</div>
+      <div class="sdp-info">
+        <div class="sdp-name" id="sdp-name">Shop Name</div>
+        <div class="sdp-desc" id="sdp-desc">Description</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;" id="sdp-badges"></div>
+        <div class="sdp-stats">
+          <div class="sdps-item"><span class="sdps-val" id="sdp-followers">0</span><span class="sdps-lbl">Followers</span></div>
+          <div class="sdps-item"><span class="sdps-val" id="sdp-sales">0</span><span class="sdps-lbl">Sales</span></div>
+          <div class="sdps-item"><span class="sdps-val" id="sdp-rating">0</span><span class="sdps-lbl">Rating</span></div>
+          <div class="sdps-item"><span class="sdps-val" id="sdp-prods">0</span><span class="sdps-lbl">Products</span></div>
+        </div>
+      </div>
+      <div class="sdp-actions">
+        <button class="btn-outline" onclick="showPage('home')">← BACK</button>
+        <button class="sdp-follow-btn" id="sdp-follow-btn" onclick="toggleFollow(this)">+ FOLLOW</button>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:28px 28px 0;">
+    <div class="section-tag">Products</div>
+    <h2 class="section-title" id="sdp-products-title">Products</h2>
+  </div>
+  <div class="product-grid" id="product-grid"></div>
+</div>
+
+<!-- ══ CREATE SHOP PAGE ══ -->
+<div id="create-shop-page" class="page">
+  <div class="cs-layout">
+    <h2 class="section-title">🏬 Open Your Shop</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">Create your shop on Vura Market and start accepting $VT payments. Admin review required. 2% platform fee on all sales.</p>
+    <div class="cs-status-card csc-none" id="cs-status">
+      <div style="font-size:24px;">🏪</div>
+      <div>
+        <div style="font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;">NO SHOP YET</div>
+        <div style="font-size:12px;color:var(--muted);">Fill out the form below to apply</div>
+      </div>
+    </div>
+    <div class="cs-grid">
+      <!-- Left: customization -->
+      <div>
+        <div class="cs-section">
+          <div class="cs-section-title">🎨 Shop Appearance</div>
+          <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Shop Icon</div>
+          <div class="icon-picker-grid" id="icon-picker"></div>
+          <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Banner Color</div>
+          <div class="color-dots" id="color-dots"></div>
+          <!-- Preview -->
+          <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-top:4px;">
+            <div style="height:70px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;position:relative;overflow:hidden;" id="shop-preview-banner">
+              <div style="position:absolute;inset:0;" id="spb-bg"></div>
+              <span style="font-size:32px;opacity:0.2;position:relative;z-index:1;" id="spb-emoji">🏪</span>
+              <div style="position:absolute;bottom:-12px;left:14px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #071007;z-index:2;" id="spb-icon">🏪</div>
+            </div>
+            <div style="padding:18px 14px 14px;background:var(--bg2);">
+              <div style="font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);margin-bottom:3px;" id="spb-name">Your Shop Name</div>
+              <div style="font-size:10px;color:var(--muted);">Preview of how your shop will look</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Right: form -->
+      <div>
+        <div class="cs-section">
+          <div class="cs-section-title">📋 Shop Details</div>
+          <div class="mfield"><label>Shop Name</label><input type="text" id="cs-name" placeholder="e.g. Vura Tech Store" oninput="updatePreview()"></div>
+          <div class="mfield"><label>Category</label>
+            <select id="cs-cat">
+              <option value="tech">💻 Technology</option>
+              <option value="fashion">👗 Fashion & Apparel</option>
+              <option value="food">🍔 Food & Beverages</option>
+              <option value="art">🎨 Art & Creative</option>
+              <option value="health">💊 Health & Wellness</option>
+              <option value="crypto">₿ Crypto Merchandise</option>
+              <option value="games">🎮 Games & Entertainment</option>
+            </select>
+          </div>
+          <div class="mfield"><label>Description</label><textarea id="cs-desc" placeholder="Describe your shop and what you sell..."></textarea></div>
+          <div class="mfield"><label>Contact (Telegram / Email)</label><input type="text" placeholder="@yourusername or email"></div>
+          <div class="mfield"><label>VT Wallet Address (for payments)</label><input type="text" placeholder="VT1x... or BNB address"></div>
+          <div style="background:rgba(74,222,128,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--muted);line-height:1.7;">
+            ✓ Minimum 100 VT balance required<br>
+            ✓ Admin review within 24 hours<br>
+            ✓ 2% platform fee on all sales<br>
+            ✓ Payments go directly to your VT wallet
+          </div>
+          <button class="btn-gold" style="width:100%;padding:14px;" onclick="submitShop()">🚀 SUBMIT FOR ADMIN APPROVAL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ORDERS PAGE ══ -->
+<div id="orders-page" class="page">
+  <div class="orders-layout">
+    <h2 class="section-title">📦 My Orders</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">Track all your purchases made with $VT on Vura Market.</p>
+    <div id="orders-list"></div>
+  </div>
+</div>
+
+<!-- ══ ADMIN PAGE ══ -->
+<div id="admin-page" class="page">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="asb-title">Admin Panel</div>
+      <div class="asb-link active" onclick="switchAdminTab(this,'overview')"><span class="asb-icon">📊</span>Overview</div>
+      <div class="asb-link" onclick="switchAdminTab(this,'pending')"><span class="asb-icon">⏳</span>Pending Shops<span class="asb-badge" id="pending-badge">3</span></div>
+      <div class="asb-link" onclick="switchAdminTab(this,'shops')"><span class="asb-icon">🏪</span>All Shops</div>
+      <div class="asb-link" onclick="switchAdminTab(this,'orders')"><span class="asb-icon">📦</span>Orders</div>
+      <div class="asb-link" onclick="switchAdminTab(this,'revenue')"><span class="asb-icon">💰</span>Revenue</div>
+      <div style="margin-top:24px;padding:12px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);border-radius:10px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--purple);margin-bottom:4px;">ADMIN LOGGED IN</div>
+        <div style="font-size:12px;color:var(--text2);">@vura_admin</div>
+        <div style="font-size:10px;color:var(--muted);">Super Admin · Full Access</div>
+      </div>
+    </div>
+    <!-- Main content -->
+    <div class="admin-main">
+
+      <!-- OVERVIEW TAB -->
+      <div class="admin-page-section active" id="admin-overview">
+        <h2 class="section-title">Dashboard Overview</h2>
+        <div class="admin-stats-grid">
+          <div class="asc"><span class="asc-icon">🏪</span><span class="asc-val">24</span><span class="asc-lbl">Active Shops</span></div>
+          <div class="asc"><span class="asc-icon">📦</span><span class="asc-val">12,480</span><span class="asc-lbl">Total Orders</span></div>
+          <div class="asc"><span class="asc-icon">💰</span><span class="asc-val" style="color:var(--gold);" id="admin-rev">2,480 VT</span><span class="asc-lbl">Platform Revenue (2%)</span></div>
+          <div class="asc"><span class="asc-icon">👥</span><span class="asc-val">8,420</span><span class="asc-lbl">Registered Buyers</span></div>
+        </div>
+        <div class="section-tag" style="margin-top:8px;">Revenue Chart</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px;">
+          <div class="rev-chart" id="rev-chart"></div>
+          <div class="rc-labels" id="rc-labels"></div>
+        </div>
+        <div class="section-tag">Recent Activity</div>
+        <div id="admin-recent"></div>
+      </div>
+
+      <!-- PENDING TAB -->
+      <div class="admin-page-section" id="admin-pending">
+        <h2 class="section-title">⏳ Pending Shop Approvals</h2>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">Review and approve or reject shop applications from sellers.</p>
+        <div id="pending-list"></div>
+      </div>
+
+      <!-- ALL SHOPS TAB -->
+      <div class="admin-page-section" id="admin-shops">
+        <h2 class="section-title">🏪 All Active Shops</h2>
+        <table class="shops-table">
+          <thead><tr>
+            <th>Shop</th><th>Category</th><th>Sales</th><th>Rating</th><th>Revenue</th><th>Status</th><th>Action</th>
+          </tr></thead>
+          <tbody id="shops-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="admin-page-section" id="admin-orders-tab">
+        <h2 class="section-title">📦 All Orders</h2>
+        <div class="orders-table-wrap">
+          <table class="orders-table">
+            <thead><tr>
+              <th>Order ID</th><th>Product</th><th>Shop</th><th>Amount</th><th>Buyer</th><th>Status</th>
+            </tr></thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REVENUE TAB -->
+      <div class="admin-page-section" id="admin-revenue">
+        <h2 class="section-title">💰 Revenue & Analytics</h2>
+        <div class="admin-stats-grid">
+          <div class="asc"><span class="asc-icon">📈</span><span class="asc-val" style="color:var(--gold);">2,480 VT</span><span class="asc-lbl">Total Revenue</span></div>
+          <div class="asc"><span class="asc-icon">🔥</span><span class="asc-val">124 VT</span><span class="asc-lbl">VT Burned Today</span></div>
+          <div class="asc"><span class="asc-icon">💵</span><span class="asc-val" style="color:var(--gold);">$24.80</span><span class="asc-lbl">USDT Equivalent</span></div>
+          <div class="asc"><span class="asc-icon">⛽</span><span class="asc-val">0.042 BNB</span><span class="asc-lbl">Gas Fees Paid</span></div>
+        </div>
+        <div class="section-tag">Top Revenue Shops</div>
+        <div id="top-revenue-shops"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let vtBalance = 842.50;
+let vtPrice = 0.01;
+let cart = [];
+let orders = [];
+let orderCounter = 1001;
+let currentProduct = null;
+let selectedShopIcon = '🏪';
+let selectedShopColor = 'linear-gradient(135deg,#052e16,#0a150a)';
+let myShopStatus = 'none';
+const SHOP_ICONS = ['🏪','💻','👗','🎨','🍔','💊','₿','🎮','📚','🌿','⚡','🔮','🎵','📸','🚀','🦋'];
+const BANNER_GRADIENTS = [
+  'linear-gradient(135deg,#052e16,#0a150a)',
+  'linear-gradient(135deg,#1a0a00,#0a0503)',
+  'linear-gradient(135deg,#0a0a2a,#050510)',
+  'linear-gradient(135deg,#1a0a1a,#050308)',
+  'linear-gradient(135deg,#1a1a0a,#0a0a03)',
+  'linear-gradient(135deg,#0a1a2a,#030810)',
+  'linear-gradient(135deg,#1a0505,#0a0303)',
+];
+
+// ══════════════════════════════════════
+// SHOPS DATA
+// ══════════════════════════════════════
+const SHOPS = [
+  {id:1,name:'VuraVault Tech',icon:'💻',emoji:'🖥',bg:'linear-gradient(135deg,#0a0a2a,#050510)',cat:'tech',verified:true,desc:'Premium tech accessories and crypto hardware wallets. Powered by $VT.',followers:2847,sales:1420,rating:4.8,
+    products:[
+      {id:101,name:'Ledger Nano X',emoji:'🔐',price:2500,bg:'linear-gradient(135deg,#0a0a2a,#050510)',desc:'Hardware crypto wallet. Store your VT, BTC, ETH safely offline.',tags:['crypto','security'],delivery:'5-7 days',shop:'VuraVault Tech'},
+      {id:102,name:'Crypto Mouse Pro',emoji:'🖱',price:450,bg:'linear-gradient(135deg,#0a1a2a,#030810)',desc:'Ergonomic wireless mouse with VT logo engraving. 6-month battery.',tags:['tech','accessories'],delivery:'3-5 days',shop:'VuraVault Tech'},
+      {id:103,name:'VT Mechanical Keyboard',emoji:'⌨️',price:1200,bg:'linear-gradient(135deg,#050510,#0a0a2a)',desc:'RGB mechanical keyboard with Vura Token keycap set included.',tags:['tech','gaming'],delivery:'7-10 days',shop:'VuraVault Tech'},
+      {id:104,name:'4K Monitor Stand',emoji:'🖥',price:350,bg:'linear-gradient(135deg,#0a0a2a,#000005)',desc:'Adjustable monitor stand with USB-C hub and wireless charger.',tags:['tech','desk'],delivery:'5-7 days',shop:'VuraVault Tech'},
+    ]},
+  {id:2,name:'Green Eye Fashion',icon:'👗',emoji:'👘',bg:'linear-gradient(135deg,#1a0a1a,#050308)',cat:'fashion',verified:true,desc:'Exclusive Vura-branded streetwear and crypto fashion. Look like the future.',followers:1284,sales:892,rating:4.7,
+    products:[
+      {id:201,name:'Vura Hoodie (Black)',emoji:'👕',price:800,bg:'linear-gradient(135deg,#1a0a1a,#050308)',desc:'Premium cotton hoodie with embroidered Vura logo. Unisex sizing.',tags:['fashion','vura'],delivery:'5-7 days',shop:'Green Eye Fashion'},
+      {id:202,name:'VT Cap (Fitted)',emoji:'🧢',price:300,bg:'linear-gradient(135deg,#0a1a0a,#050a05)',desc:'Fitted cap with VT coin embossed logo. One size fits most.',tags:['fashion','accessories'],delivery:'3-5 days',shop:'Green Eye Fashion'},
+      {id:203,name:'Crypto Tee Bundle',emoji:'👔',price:600,bg:'linear-gradient(135deg,#1a0a1a,#050308)',desc:'Pack of 3 premium tees with crypto design prints. S-XXL available.',tags:['fashion','bundle'],delivery:'5-7 days',shop:'Green Eye Fashion'},
+      {id:204,name:'VT Sneakers (Limited)',emoji:'👟',price:1800,bg:'linear-gradient(135deg,#050308,#1a0a1a)',desc:'Limited edition sneakers with Vura Token logo. Hand-crafted, numbered.',tags:['fashion','limited'],delivery:'10-14 days',shop:'Green Eye Fashion'},
+    ]},
+  {id:3,name:'BlockBite Food',icon:'🍔',emoji:'🍕',bg:'linear-gradient(135deg,#1a0a00,#0a0503)',cat:'food',verified:true,desc:'Premium food delivery accepting $VT. Gourmet meals delivered to your door.',followers:3241,sales:4820,rating:4.9,
+    products:[
+      {id:301,name:'Crypto Burger Meal',emoji:'🍔',price:120,bg:'linear-gradient(135deg,#1a0a00,#0a0503)',desc:'Double patty burger with crypto-themed packaging. Fries + drink included.',tags:['food','popular'],delivery:'30-45 min',shop:'BlockBite Food'},
+      {id:302,name:'VT Pizza (12")',emoji:'🍕',price:200,bg:'linear-gradient(135deg,#1a0500,#0a0200)',desc:'12-inch gourmet pizza with premium toppings. Freshly baked daily.',tags:['food','pizza'],delivery:'30-45 min',shop:'BlockBite Food'},
+      {id:303,name:'Blockchain Bowl',emoji:'🥗',price:150,bg:'linear-gradient(135deg,#052e16,#0a150a)',desc:'Healthy grain bowl with quinoa, avocado and grilled protein.',tags:['food','healthy'],delivery:'20-35 min',shop:'BlockBite Food'},
+      {id:304,name:'Crypto Coffee Bundle',emoji:'☕',price:80,bg:'linear-gradient(135deg,#1a0a00,#080400)',desc:'12-pack of VT branded energy drinks. Natural caffeine, zero sugar.',tags:['food','coffee'],delivery:'2-3 days',shop:'BlockBite Food'},
+    ]},
+  {id:4,name:'NFT Art Studio',icon:'🎨',emoji:'🖼',bg:'linear-gradient(135deg,#1a1a0a,#0a0a03)',cat:'art',verified:false,desc:'Original digital and physical crypto art. Every piece minted as NFT.',followers:842,sales:341,rating:4.6,
+    products:[
+      {id:401,name:'Vura Eye Print (A3)',emoji:'🖼',price:500,bg:'linear-gradient(135deg,#1a1a0a,#0a0a03)',desc:'High quality A3 print of the iconic Vura Eye symbol. Signed by artist.',tags:['art','print'],delivery:'7-10 days',shop:'NFT Art Studio'},
+      {id:402,name:'Crypto Canvas Original',emoji:'🎨',price:2000,bg:'linear-gradient(135deg,#0a0a2a,#050510)',desc:'Original hand-painted canvas on crypto themes. Certificate included.',tags:['art','original','limited'],delivery:'10-14 days',shop:'NFT Art Studio'},
+      {id:403,name:'3D VT Coin Model',emoji:'🪙',price:350,bg:'linear-gradient(135deg,#1a1a0a,#0a0a03)',desc:'3D printed golden VT coin model. 15cm diameter, gold finish.',tags:['art','collectible'],delivery:'7-10 days',shop:'NFT Art Studio'},
+    ]},
+  {id:5,name:'VT Health Hub',icon:'💊',emoji:'🌿',bg:'linear-gradient(135deg,#052e16,#0a150a)',cat:'health',verified:true,desc:'Premium supplements and wellness products. Earn VT cashback on every order.',followers:1642,sales:2100,rating:4.7,
+    products:[
+      {id:501,name:'Crypto Brain Stack',emoji:'🧠',price:450,bg:'linear-gradient(135deg,#052e16,#0a150a)',desc:'Nootropic supplement stack for focus. 60 caps, 2-month supply.',tags:['health','supplements'],delivery:'3-5 days',shop:'VT Health Hub'},
+      {id:502,name:'VT Energy Drink (12pk)',emoji:'⚡',price:280,bg:'linear-gradient(135deg,#0a150a,#052e16)',desc:'12-pack of VT branded energy drinks. Natural caffeine, B-vitamins.',tags:['health','energy'],delivery:'3-5 days',shop:'VT Health Hub'},
+      {id:503,name:'Meditation Mat (VT)',emoji:'🧘',price:600,bg:'linear-gradient(135deg,#1a0a1a,#050308)',desc:'Premium yoga mat with Vura logo. Extra thick, non-slip.',tags:['health','wellness'],delivery:'5-7 days',shop:'VT Health Hub'},
+    ]},
+  {id:6,name:'Crypto Swag Store',icon:'₿',emoji:'🪙',bg:'linear-gradient(135deg,#1a0a00,#0a0503)',cat:'crypto',verified:true,desc:'The ultimate crypto merchandise destination. Hoodies, mugs, books, and more.',followers:3800,sales:5200,rating:4.9,
+    products:[
+      {id:601,name:'Bitcoin Mug (XL)',emoji:'☕',price:180,bg:'linear-gradient(135deg,#1a0a00,#0a0503)',desc:'XL ceramic mug with Bitcoin logo. Microwave safe, 500ml.',tags:['crypto','mug'],delivery:'3-5 days',shop:'Crypto Swag Store'},
+      {id:602,name:'Crypto Book Bundle',emoji:'📚',price:400,bg:'linear-gradient(135deg,#0a0a2a,#050510)',desc:'3 best-selling crypto books: Bitcoin Standard, Digital Gold, Infinite Machine.',tags:['crypto','education'],delivery:'5-7 days',shop:'Crypto Swag Store'},
+      {id:603,name:'VT Sticker Pack (50)',emoji:'🎯',price:80,bg:'linear-gradient(135deg,#052e16,#0a150a)',desc:'50 high-quality vinyl stickers. Waterproof, outdoor-safe.',tags:['crypto','accessories'],delivery:'3-5 days',shop:'Crypto Swag Store'},
+      {id:604,name:'Crypto Poster Set (A2)',emoji:'🖼',price:250,bg:'linear-gradient(135deg,#1a0a00,#0a0503)',desc:'Set of 3 A2 posters. Bitcoin, Ethereum, Vura Token. Frame-ready.',tags:['crypto','art'],delivery:'5-7 days',shop:'Crypto Swag Store'},
+    ]},
+];
+
+const PENDING_SHOPS_DATA = [
+  {id:101,name:'VuraGames Hub',icon:'🎮',owner:'@gamer_vt',cat:'games',desc:'Gaming peripherals and in-game VT currency packs. We support all major platforms.',contact:'@vura_games',wallet:'VT1x8a9b...3421',date:'May 18, 2026'},
+  {id:102,name:'Green Leaf Market',icon:'🌿',owner:'@eco_seller',cat:'health',desc:'Organic and eco-friendly products. All packaging is biodegradable.',contact:'@green_leaf',wallet:'VT1x7c8d...2314',date:'May 19, 2026'},
+  {id:103,name:'Digital Books VT',icon:'📚',owner:'@book_vt',cat:'art',desc:'E-books and online courses on crypto, DeFi and Web3. Instant delivery.',contact:'@digital_books',wallet:'VT1x6e7f...1209',date:'May 20, 2026'},
+];
+
+const ADMIN_ORDERS_DATA = [
+  {id:'VMP-1284',emoji:'🔐',product:'Ledger Nano X',shop:'VuraVault Tech',amount:'2500 VT',buyer:'@crypto_king',status:'shipped'},
+  {id:'VMP-1283',emoji:'👕',product:'Vura Hoodie (Black)',shop:'Green Eye Fashion',amount:'800 VT',buyer:'@fashion_fan',status:'processing'},
+  {id:'VMP-1282',emoji:'🍔',product:'Crypto Burger Meal',shop:'BlockBite Food',amount:'120 VT',buyer:'@hungry_user',status:'delivered'},
+  {id:'VMP-1281',emoji:'🧠',product:'Crypto Brain Stack',shop:'VT Health Hub',amount:'450 VT',buyer:'@health_vt',status:'pending'},
+  {id:'VMP-1280',emoji:'₿',product:'Crypto Book Bundle',shop:'Crypto Swag Store',amount:'400 VT',buyer:'@book_lover',status:'delivered'},
+  {id:'VMP-1279',emoji:'🖼',product:'Vura Eye Print (A3)',shop:'NFT Art Studio',amount:'500 VT',buyer:'@art_buyer',status:'shipped'},
+];
+
+// ══════════════════════════════════════
+// VT PRICE SIMULATION
+// ══════════════════════════════════════
+function simPrice() {
+  vtPrice = Math.max(0.0095, Math.min(0.015, vtPrice + (Math.random()-0.48)*0.0002));
+  const pct = ((vtPrice/0.01)-1)*100;
+  const up = pct>=0;
+  const priceStr = '$'+vtPrice.toFixed(4);
+  const chgStr = (up?'▲ +':'▼ ')+Math.abs(pct).toFixed(2)+'%';
+  const col = up?'var(--green)':'var(--red)';
+  ['ticker-price','ticker-price2'].forEach(id=>{ const el=document.getElementById(id); if(el)el.textContent=priceStr; });
+  ['ticker-chg','ticker-chg2'].forEach(id=>{ const el=document.getElementById(id); if(el){el.textContent=chgStr;el.style.color=col;} });
+  const rEl=document.getElementById('conv-rate'); if(rEl)rEl.textContent=priceStr;
+  const cEl=document.getElementById('conv-chg'); if(cEl){cEl.textContent=(up?'▲ +':'▼ ')+Math.abs(pct).toFixed(2)+'% today';cEl.className=up?'up':'';cEl.style.color=col;}
+  calcConv('vt');
+}
+setInterval(simPrice, 4000);
+
+function calcConv(from) {
+  const vEl=document.getElementById('conv-vt');
+  const uEl=document.getElementById('conv-usdt');
+  if(!vEl||!uEl)return;
+  if(from==='vt'){const v=parseFloat(vEl.value)||0;uEl.value=(v*vtPrice).toFixed(4);}
+  else{const u=parseFloat(uEl.value)||0;vEl.value=(u/vtPrice).toFixed(0);}
+}
+
+function vtToUsdt(vt){return(vt*vtPrice).toFixed(2);}
+
+// ══════════════════════════════════════
+// PAGE NAVIGATION
+// ══════════════════════════════════════
+function showPage(page) {
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); });
+  // map page names to IDs
+  const pageMap = {
+    'home':        'home-page',
+    'shop':        'shop-detail-page',
+    'create':      'create-shop-page',
+    'create-shop': 'create-shop-page',
+    'orders':      'orders-page',
+    'admin':       'admin-page'
+  };
+  const targetId = pageMap[page] || (page + '-page');
+  const el = document.getElementById(targetId);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    console.warn('Page not found:', targetId);
+  }
+  // update nav active state
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navIndex = { home:0, shop:0, 'create-shop':1, create:1, orders:2, admin:3 };
+  const links = document.querySelectorAll('.nav-link');
+  const idx = navIndex[page];
+  if (idx !== undefined && links[idx]) links[idx].classList.add('active');
+  // trigger renders
+  if (page === 'orders') renderOrders();
+  if (page === 'admin') { renderAdminPanel(); }
+  if (page === 'create-shop' || page === 'create') updateShopStatus();
+  closeCart();
+}
+
+// ══════════════════════════════════════
+// RENDER SHOPS
+// ══════════════════════════════════════
+function renderShops(shops) {
+  document.getElementById('shop-grid').innerHTML = shops.map(s=>`
+    <div class="shop-card" onclick="openShop(${s.id})">
+      <div class="sc-banner"><div class="sc-bg" style="background:${s.bg};"></div><div class="sc-emoji">${s.emoji}</div>
+        <div class="sc-avatar-wrap"><div class="sc-avatar" style="background:${s.bg};">${s.icon}</div>${s.verified?'<div class="sc-verify">✓</div>':''}</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-desc">${s.desc}</div>
+        <div class="sc-meta">
+          <span class="sc-rating">⭐ ${s.rating}</span>
+          <span class="sc-stats">· ${s.sales.toLocaleString()} sales · ${s.products.length} products</span>
+          ${s.verified?`<span class="pill green" style="font-size:9px;">✓ Verified</span>`:`<span class="pill orange" style="font-size:9px;">Unverified</span>`}
+        </div>
+      </div>
+      <div class="sc-products">
+        ${s.products.slice(0,3).map(p=>`<div class="scp-thumb"><div class="scp-art" style="background:${p.bg};">${p.emoji}</div><div class="scp-price">${p.price} VT<br><span style="color:var(--muted);font-family:'Exo 2',sans-serif;font-size:8px;font-weight:400;">≈$${vtToUsdt(p.price)}</span></div></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function renderHeroGrid() {
+  const el=document.getElementById('hero-shop-grid');
+  if(!el)return;
+  el.innerHTML=`<div class="hero-shop-grid">${SHOPS.slice(0,4).map(s=>`
+    <div class="hero-shop-card" onclick="openShop(${s.id})">
+      <div class="hsc-banner" style="background:${s.bg};">
+        <div class="hsc-emoji">${s.emoji}</div>
+        <div class="hsc-icon" style="background:${s.bg};">${s.icon}</div>
+      </div>
+      <div class="hsc-body">
+        <div class="hsc-name">${s.name}</div>
+        <div class="hsc-meta">⭐${s.rating} · ${s.sales.toLocaleString()} sales</div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function openShop(id) {
+  const s=SHOPS.find(x=>x.id===id);
+  if(!s)return;
+  document.getElementById('sdp-banner').style.background=s.bg;
+  document.getElementById('sdp-bg').style.background=s.bg;
+  document.getElementById('sdp-emoji').textContent=s.emoji;
+  document.getElementById('sdp-avatar').textContent=s.icon;
+  document.getElementById('sdp-avatar').style.background=s.bg;
+  document.getElementById('sdp-name').textContent=s.name;
+  document.getElementById('sdp-desc').textContent=s.desc;
+  document.getElementById('sdp-followers').textContent=s.followers.toLocaleString();
+  document.getElementById('sdp-sales').textContent=s.sales.toLocaleString();
+  document.getElementById('sdp-rating').textContent='⭐ '+s.rating;
+  document.getElementById('sdp-prods').textContent=s.products.length;
+  document.getElementById('sdp-badges').innerHTML=s.verified?`<span class="pill green">✓ Verified</span> <span class="pill blue">${s.cat}</span>`:`<span class="pill orange">Unverified</span> <span class="pill blue">${s.cat}</span>`;
+  document.getElementById('sdp-products-title').textContent=s.products.length+' Products';
+  document.getElementById('sdp-follow-btn').className='sdp-follow-btn';
+  document.getElementById('sdp-follow-btn').textContent='+ FOLLOW';
+  document.getElementById('product-grid').innerHTML=s.products.map(p=>`
+    <div class="product-card" onclick="openProduct(${p.id})">
+      <div class="pc-thumb">
+        <div class="pc-bg" style="background:${p.bg};"></div>
+        <div class="pc-emoji">${p.emoji}</div>
+        <div class="pc-overlay"></div>
+        <button class="pc-add" onclick="event.stopPropagation();addToCart(${p.id})">+</button>
+      </div>
+      <div class="pc-info">
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-price-vt">${p.price} VT</div>
+        <div class="pc-price-usdt">≈ $${vtToUsdt(p.price)} USDT</div>
+      </div>
+    </div>`).join('');
+  showPage('shop');
+}
+
+// ══════════════════════════════════════
+// PRODUCT DETAIL
+// ══════════════════════════════════════
+function openProduct(id) {
+  const p=SHOPS.flatMap(s=>s.products).find(x=>x.id===id);
+  if(!p)return;
+  currentProduct=p;
+  document.getElementById('pm-title').textContent=p.name;
+  document.getElementById('pm-emoji').textContent=p.emoji;
+  document.getElementById('pm-art-bg').style.background=p.bg;
+  document.getElementById('pm-name').textContent=p.name;
+  document.getElementById('pm-desc').textContent=p.desc;
+  document.getElementById('pm-vt').textContent=p.price+' VT';
+  document.getElementById('pm-usdt').textContent='≈ $'+vtToUsdt(p.price)+' USDT';
+  document.getElementById('pm-shop').textContent=p.shop;
+  document.getElementById('pm-delivery').textContent=p.delivery;
+  document.getElementById('pm-tags').innerHTML=p.tags.map(t=>`<span class="pill green">${t}</span>`).join('');
+  openOverlay('overlay-product');
+}
+function addFromModal(){if(currentProduct){addToCart(currentProduct.id);closeOverlay('overlay-product');}}
+
+// ══════════════════════════════════════
+// CART
+// ══════════════════════════════════════
+function addToCart(id) {
+  const p=SHOPS.flatMap(s=>s.products).find(x=>x.id===id);
+  if(!p)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex){ex.qty++;}else{cart.push({...p,qty:1});}
+  updateCartCount();
+  showToast('🛒 '+p.name+' added!','');
+}
+function updateCartCount(){const t=cart.reduce((s,i)=>s+i.qty,0);const el=document.getElementById('cart-count');if(el){if(t>0){el.style.display='block';el.textContent=t;}else el.style.display='none';}}
+
+function openCart(){document.getElementById('cart-sidebar').classList.add('open');document.getElementById('cart-backdrop').classList.add('open');renderCartSidebar();}
+function closeCart(){document.getElementById('cart-sidebar').classList.remove('open');document.getElementById('cart-backdrop').classList.remove('open');}
+
+function renderCartSidebar(){
+  const bodyEl=document.getElementById('cart-body');
+  const footEl=document.getElementById('cart-footer');
+  if(cart.length===0){bodyEl.innerHTML=`<div class="cart-empty-state"><div class="ces-icon">🛒</div><div class="ces-title">Cart is Empty</div><div class="ces-sub">Browse shops and add products to get started</div></div>`;footEl.innerHTML='';return;}
+  const sub=cart.reduce((s,i)=>s+(i.price*i.qty),0);
+  const fee=Math.round(sub*0.02);
+  const total=sub+fee;
+  bodyEl.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div class="ci-thumb" style="background:${item.bg};">${item.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-shop">${item.shop}</div>
+        <div class="ci-qty-row">
+          <div class="qty-btn" onclick="cQty(${item.id},-1)">−</div>
+          <div class="qty-val">${item.qty}</div>
+          <div class="qty-btn" onclick="cQty(${item.id},1)">+</div>
+        </div>
+      </div>
+      <div class="ci-price">
+        <div class="ci-vt">${item.price*item.qty} VT</div>
+        <div class="ci-usdt">≈$${vtToUsdt(item.price*item.qty)}</div>
+        <span class="ci-remove" onclick="removeFromCart(${item.id})">✕ Remove</span>
+      </div>
+    </div>`).join('');
+  footEl.innerHTML=`
+    <div class="cf-summary">
+      <div class="cfs-row"><span class="cfs-label">Subtotal</span><span class="cfs-val">${sub} VT</span></div>
+      <div class="cfs-row"><span class="cfs-label">Platform Fee (2%)</span><span class="cfs-val">${fee} VT</span></div>
+      <div class="cfs-row"><span class="cfs-label">USDT Value</span><span class="cfs-val" style="color:var(--green);">≈ $${vtToUsdt(total)}</span></div>
+      <div class="cfs-row total"><span class="cfs-label">Total</span><span class="cfs-val">${total} VT</span></div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:13px;" onclick="openCheckout(${sub},${fee},${total})">✅ CHECKOUT — ${total} VT</button>
+    <button style="width:100%;padding:11px;margin-top:8px;border-radius:12px;background:transparent;border:1px solid rgba(248,113,113,0.3);color:var(--red);font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;cursor:pointer;" onclick="clearCart()">🗑 CLEAR CART</button>`;
+}
+function cQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);updateCartCount();renderCartSidebar();}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartCount();renderCartSidebar();}
+function clearCart(){cart=[];updateCartCount();renderCartSidebar();showToast('🗑 Cart cleared','red');}
+
+// ══════════════════════════════════════
+// CHECKOUT
+// ══════════════════════════════════════
+function openCheckout(sub,fee,total){
+  document.getElementById('co-sub').textContent=sub+' VT';
+  document.getElementById('co-fee').textContent=fee+' VT';
+  document.getElementById('co-usdt').textContent='≈ $'+vtToUsdt(total)+' USDT';
+  document.getElementById('co-total').textContent=total+' VT';
+  openOverlay('overlay-checkout');
+}
+function placeOrder(){
+  const addr=document.getElementById('co-addr').value.trim();
+  if(!addr){showToast('⚠ Enter delivery address','red');return;}
+  const total=cart.reduce((s,i)=>s+(i.price*i.qty),0)*1.02;
+  if(vtBalance<total){showToast('⚠ Insufficient VT balance','red');return;}
+  vtBalance-=Math.round(total);
+  document.getElementById('nav-bal').textContent=vtBalance.toFixed(2)+' VT';
+  const oid='VMP-'+orderCounter++;
+  orders.unshift({id:oid,items:[...cart],total:Math.round(total),date:'Just now',status:'processing',step:1});
+  cart=[];updateCartCount();closeCart();closeOverlay('overlay-checkout');
+  document.getElementById('suc-id').textContent='Order '+oid;
+  openOverlay('overlay-success');
+}
+
+// ══════════════════════════════════════
+// ORDERS
+// ══════════════════════════════════════
+const DUMMY_ORDERS=[
+  {id:'VMP-1284',items:[{name:'Ledger Nano X',emoji:'🔐',bg:'linear-gradient(135deg,#0a0a2a,#050510)'}],total:2500,date:'May 18, 2026',status:'shipped',step:2},
+  {id:'VMP-1280',items:[{name:'Vura Hoodie',emoji:'👕',bg:'linear-gradient(135deg,#1a0a1a,#050308)'},{name:'VT Cap',emoji:'🧢',bg:'linear-gradient(135deg,#0a1a0a,#050a05)'}],total:1100,date:'May 15, 2026',status:'delivered',step:3},
+  {id:'VMP-1275',items:[{name:'Crypto Brain Stack',emoji:'🧠',bg:'linear-gradient(135deg,#052e16,#0a150a)'}],total:450,date:'May 12, 2026',status:'delivered',step:3},
+];
+function renderOrders(){
+  const all=[...orders,...DUMMY_ORDERS];
+  const statusPills={processing:'<span class="pill orange">🔄 Processing</span>',shipped:'<span class="pill blue">🚚 Shipped</span>',delivered:'<span class="pill green">✅ Delivered</span>',pending:'<span class="pill gold">⏳ Pending</span>'};
+  const statusPillHtml = {
+    processing: '<span class="pill orange">🔄 Processing</span>',
+    shipped:    '<span class="pill blue">🚚 Shipped</span>',
+    delivered:  '<span class="pill green">✅ Delivered</span>',
+    pending:    '<span class="pill gold">⏳ Pending</span>'
+  };
+  const el = document.getElementById('orders-list');
+  if (!el) return;
+  if (all.length === 0) {
+    el.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);">📦 No orders yet. Browse shops to get started.</div>';
+    return;
+  }
+  el.innerHTML = all.map(o => {
+    const trackerDots = [0,1,2,3].map(i => {
+      const line = i > 0 ? '<div class="ot-line ' + (i <= o.step ? 'done' : '') + '"></div>' : '';
+      const dotClass = i < o.step ? 'done' : (i === o.step ? 'active' : '');
+      return line + '<div class="ot-step"><div class="ot-dot ' + dotClass + '"></div></div>';
+    }).join('');
+    const thumbs = o.items.map(it => '<div class="oc-thumb" style="background:' + (it.bg||'var(--bg2)') + ';">' + it.emoji + '</div>').join('');
+    return '<div class="order-card">' +
+      '<div class="oc-top"><span class="oc-id">' + o.id + '</span>' + (statusPillHtml[o.status]||'') + '</div>' +
+      '<div class="oc-items">' + thumbs + '</div>' +
+      '<div class="order-tracker">' + trackerDots + '</div>' +
+      '<div class="ot-labels"><span class="' + (o.step>=0?'done':'') + '">Placed</span><span class="' + (o.step>=1?'done':'') + '">Processing</span><span class="' + (o.step>=2?'done':'') + '">Shipped</span><span class="' + (o.step>=3?'done':'') + '">Delivered</span></div>' +
+      '<div class="oc-summary" style="margin-top:10px;"><div class="oc-total">' + o.total + ' VT <span style="font-size:11px;color:var(--muted);">≈ $' + vtToUsdt(o.total) + '</span></div><div class="oc-date">' + o.date + '</div></div>' +
+      '</div>';
+  }).join('');
+}
+
+// ══════════════════════════════════════
+// CREATE SHOP
+// ══════════════════════════════════════
+function renderIconPicker(){
+  document.getElementById('icon-picker').innerHTML=SHOP_ICONS.map((ic,i)=>`<div class="ip-item ${i===0?'selected':''}" onclick="selectIcon(this,'${ic}')">${ic}</div>`).join('');
+}
+function renderColorDots(){
+  document.getElementById('color-dots').innerHTML=BANNER_GRADIENTS.map((g,i)=>`<div class="cd-item ${i===0?'selected':''}" style="background:${g.replace('linear-gradient(135deg,','').split(',')[0].trim()};" onclick="selectColor(this,'${g}')"></div>`).join('');
+}
+function selectIcon(el,ic){document.querySelectorAll('.ip-item').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');selectedShopIcon=ic;updatePreview();}
+function selectColor(el,g){document.querySelectorAll('.cd-item').forEach(i=>i.classList.remove('selected'));el.classList.add('selected');selectedShopColor=g;updatePreview();}
+function updatePreview(){
+  const n=document.getElementById('cs-name').value||'Your Shop Name';
+  const bg=document.getElementById('spb-bg');
+  const banner=document.getElementById('shop-preview-banner');
+  const icon=document.getElementById('spb-icon');
+  const emoji=document.getElementById('spb-emoji');
+  const nameEl=document.getElementById('spb-name');
+  if(bg)bg.style.background=selectedShopColor;
+  if(banner)banner.style.background=selectedShopColor;
+  if(icon){icon.textContent=selectedShopIcon;icon.style.background=selectedShopColor;}
+  if(emoji)emoji.textContent=selectedShopIcon;
+  if(nameEl)nameEl.textContent=n;
+}
+function updateShopStatus(){
+  const card=document.getElementById('cs-status');
+  if(!card)return;
+  const states={
+    none:{cls:'csc-none',icon:'🏪',title:'NO SHOP YET',titleCol:'var(--muted)',sub:'Fill out the form below to apply'},
+    pending:{cls:'csc-pending',icon:'⏳',title:'PENDING REVIEW',titleCol:'var(--orange)',sub:'Your shop application is under admin review. Expected within 24 hours.'},
+    approved:{cls:'csc-approved',icon:'✅',title:'SHOP APPROVED & LIVE!',titleCol:'var(--green)',sub:'Your shop is now live on Vura Market. Start adding products!'},
+    rejected:{cls:'csc-rejected',icon:'❌',title:'APPLICATION REJECTED',titleCol:'var(--red)',sub:'Your application was rejected. Please review requirements and resubmit.'},
+  };
+  const s=states[myShopStatus]||states.none;
+  card.className='cs-status-card '+s.cls;
+  card.innerHTML=`<div style="font-size:28px;">${s.icon}</div><div><div style="font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:${s.titleCol};margin-bottom:4px;">${s.title}</div><div style="font-size:13px;color:var(--muted);">${s.sub}</div></div>`;
+}
+function submitShop(){
+  const name=document.getElementById('cs-name').value.trim();
+  if(!name){showToast('⚠ Enter shop name','red');return;}
+  myShopStatus='pending';
+  PENDING_SHOPS_DATA.unshift({id:200,name,icon:selectedShopIcon,owner:'@vura_miner',cat:document.getElementById('cs-cat').value,desc:document.getElementById('cs-desc').value||'No description.',contact:'@vura_miner',wallet:'VT1x...user',date:'Today'});
+  updateShopStatus();
+  openOverlay('overlay-shop-success');
+  renderAdminPanel();
+}
+
+// ══════════════════════════════════════
+// FILTER / SEARCH
+// ══════════════════════════════════════
+function filterCat(el,cat){
+  document.querySelectorAll('.cf-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderShops(cat==='all'?SHOPS:SHOPS.filter(s=>s.cat===cat));
+}
+function searchShops(q){
+  if(!q){renderShops(SHOPS);return;}
+  const ql=q.toLowerCase();
+  renderShops(SHOPS.filter(s=>s.name.toLowerCase().includes(ql)||s.desc.toLowerCase().includes(ql)||s.products.some(p=>p.name.toLowerCase().includes(ql))));
+}
+function sortShops(v){
+  let s=[...SHOPS];
+  if(v==='rating')s.sort((a,b)=>b.rating-a.rating);
+  else if(v==='sales')s.sort((a,b)=>b.sales-a.sales);
+  else if(v==='new')s.sort((a,b)=>b.id-a.id);
+  renderShops(s);
+}
+function toggleFollow(btn){btn.classList.toggle('following');btn.textContent=btn.classList.contains('following')?'✓ FOLLOWING':'+ FOLLOW';showToast(btn.classList.contains('following')?'✅ Following!':'Unfollowed','');}
+
+// ══════════════════════════════════════
+// ADMIN PANEL
+// ══════════════════════════════════════
+function switchAdminTab(el,tab){
+  document.querySelectorAll('.asb-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.admin-page-section').forEach(s=>s.classList.remove('active'));
+  // handle special cases
+  const tabMap = {
+    'overview': 'admin-overview',
+    'pending':  'admin-pending',
+    'shops':    'admin-shops',
+    'orders':   'admin-orders-tab',
+    'revenue':  'admin-revenue'
+  };
+  const sectionId = tabMap[tab] || ('admin-' + tab);
+  const section = document.getElementById(sectionId);
+  if(section) section.classList.add('active');
+}
+function renderAdminPanel(){
+  // Revenue chart
+  const vals=[320,480,290,610,520,780,640];
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const max=Math.max(...vals);
+  const rc=document.getElementById('rev-chart');
+  const rl=document.getElementById('rc-labels');
+  if(rc)rc.innerHTML=vals.map((v,i)=>`<div class="rc-bar" style="height:${(v/max)*72}px;"><div class="rc-bar-tooltip">${v} VT</div></div>`).join('');
+  if(rl)rl.innerHTML=days.map(d=>`<div class="rc-label">${d}</div>`).join('');
+  // Recent activity
+  const ra=document.getElementById('admin-recent');
+  if(ra)ra.innerHTML=ADMIN_ORDERS_DATA.slice(0,4).map(o=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
+      <div style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--bg3);border:1px solid var(--border);">${o.emoji}</div>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">${o.product}</div><div style="font-size:10px;color:var(--muted);">${o.shop} · ${o.buyer}</div></div>
+      <div style="text-align:right;"><div style="font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--gold);">${o.amount}</div><div style="margin-top:3px;">${o.status==='delivered'?`<span class="pill green">Delivered</span>`:o.status==='shipped'?`<span class="pill blue">Shipped</span>`:o.status==='processing'?`<span class="pill orange">Processing</span>`:`<span class="pill gold">Pending</span>`}</div></div>
+    </div>`).join('');
+  // Pending shops
+  document.getElementById('pending-badge').textContent=PENDING_SHOPS_DATA.length;
+  const pl=document.getElementById('pending-list');
+  if(pl)pl.innerHTML=PENDING_SHOPS_DATA.map(s=>`
+    <div class="pending-shop-card">
+      <div class="psc-strip"></div>
+      <div class="psc-top">
+        <div class="psc-avatar">${s.icon}</div>
+        <div class="psc-info"><div class="psc-name">${s.name}</div><div class="psc-owner">by ${s.owner} · Applied ${s.date}</div></div>
+        <span class="pill orange">⏳ PENDING</span>
+      </div>
+      <div class="psc-desc">${s.desc}</div>
+      <div class="psc-tags">
+        <div class="psc-tag">📂 ${s.cat}</div>
+        <div class="psc-tag">📱 ${s.contact}</div>
+        <div class="psc-tag">👛 ${s.wallet}</div>
+      </div>
+      <div class="psc-actions">
+        <button class="btn-sm-green" onclick="adminApprove(${s.id})">✅ APPROVE SHOP</button>
+        <button class="btn-sm-red" onclick="adminReject(${s.id})">❌ REJECT</button>
+        <button class="btn-sm-gold" onclick="adminReview(${s.id})">👁 FULL REVIEW</button>
+      </div>
+    </div>`).join('')||'<div style="text-align:center;padding:30px;color:var(--muted);">✅ No pending applications</div>';
+  // Shops table
+  const sb=document.getElementById('shops-tbody');
+  if(sb)sb.innerHTML=SHOPS.map((s,i)=>`
+    <tr>
+      <td><div class="st-shop-cell"><div class="st-shop-icon" style="background:${s.bg};">${s.icon}</div><div><div class="st-shop-name">${s.name}</div><div class="st-shop-cat">${s.cat}</div></div></div></td>
+      <td><span class="pill blue">${s.cat}</span></td>
+      <td>${s.sales.toLocaleString()}</td>
+      <td>⭐ ${s.rating}</td>
+      <td class="st-revenue">${(s.sales*50).toLocaleString()} VT</td>
+      <td>${s.verified?`<span class="pill green">✓ Verified</span>`:`<span class="pill orange">Unverified</span>`}</td>
+      <td><button class="btn-sm-red" onclick="showToast('⏸ Shop suspended','red')">Suspend</button></td>
+    </tr>`).join('');
+  // Orders table
+  const ob=document.getElementById('orders-tbody');
+  if(ob)ob.innerHTML=ADMIN_ORDERS_DATA.map(o=>`
+    <tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">${o.id}</td>
+      <td>${o.emoji} ${o.product}</td>
+      <td>${o.shop}</td>
+      <td style="font-family:'Orbitron',monospace;font-weight:700;color:var(--gold);">${o.amount}</td>
+      <td>${o.buyer}</td>
+      <td>${o.status==='delivered'?`<span class="pill green">Delivered</span>`:o.status==='shipped'?`<span class="pill blue">Shipped</span>`:o.status==='processing'?`<span class="pill orange">Processing</span>`:`<span class="pill gold">Pending</span>`}</td>
+    </tr>`).join('');
+  // Top revenue shops
+  const tr=document.getElementById('top-revenue-shops');
+  if(tr)tr.innerHTML=[...SHOPS].sort((a,b)=>b.sales-a.sales).map((s,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
+      <div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;width:24px;color:${i<3?['var(--gold)','#c0c0c0','#cd7f32'][i]:'var(--muted)'};">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>
+      <div style="width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:${s.bg};border:1px solid var(--border);">${s.icon}</div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--text);">${s.name}</div><div style="font-size:10px;color:var(--muted);">${s.sales.toLocaleString()} sales · ⭐${s.rating}</div></div>
+      <div style="text-align:right;"><div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--gold);">${(s.sales*50).toLocaleString()} VT</div><div style="font-size:10px;color:var(--muted);">≈ $${vtToUsdt(s.sales*50)}</div></div>
+    </div>`).join('');
+}
+
+function adminApprove(id){
+  const idx=PENDING_SHOPS_DATA.findIndex(s=>s.id===id);
+  if(idx>-1){const s=PENDING_SHOPS_DATA.splice(idx,1)[0];showToast('✅ Shop Approved: '+s.name,'');if(id===200){myShopStatus='approved';updateShopStatus();}renderAdminPanel();}
+}
+function adminReject(id){
+  const idx=PENDING_SHOPS_DATA.findIndex(s=>s.id===id);
+  if(idx>-1){const s=PENDING_SHOPS_DATA.splice(idx,1)[0];showToast('❌ Rejected: '+s.name,'red');if(id===200){myShopStatus='rejected';updateShopStatus();}renderAdminPanel();}
+}
+function adminReview(id){
+  const s=PENDING_SHOPS_DATA.find(x=>x.id===id);
+  if(!s)return;
+  document.getElementById('review-body').innerHTML=`
+    <div style="text-align:center;font-size:48px;margin-bottom:12px;">${s.icon}</div>
+    <div style="font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px;">${s.name}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">by ${s.owner} · Applied ${s.date}</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px;">${s.desc}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;"><div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;">Category</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:3px;">${s.cat}</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;"><div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;">Contact</div><div style="font-size:13px;font-weight:600;color:var(--green);margin-top:3px;">${s.contact}</div></div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;grid-column:span 2;"><div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;">VT Wallet</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);margin-top:3px;">${s.wallet}</div></div>
+    </div>
+    <button class="mbtn mbtn-green" onclick="adminApprove(${s.id});closeOverlay('overlay-review')">✅ APPROVE SHOP</button>
+    <button class="mbtn mbtn-outline" style="margin-top:8px;background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.3);color:var(--red);" onclick="adminReject(${s.id});closeOverlay('overlay-review')">❌ REJECT APPLICATION</button>`;
+  openOverlay('overlay-review');
+}
+
+// ══════════════════════════════════════
+// OVERLAY
+// ══════════════════════════════════════
+function openOverlay(id){const el=document.getElementById(id);if(el)el.classList.add('open');}
+function closeOverlay(id){const el=document.getElementById(id);if(el)el.classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+let toastT=null;
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ══════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-right').forEach(el=>obs.observe(el));
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+renderShops(SHOPS);
+renderHeroGrid();
+renderIconPicker();
+renderColorDots();
+renderAdminPanel();
+renderOrders();
+calcConv('vt');
+</script>
+</body>
+</html>
